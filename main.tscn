@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dy014jo61vh18"]
+
+[ext_resource type="Script" uid="uid://bu2iqch52asn" path="res://character_body_2d.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cfgiixnw0yrnx" path="res://porta.gd" id="2_0xm2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(80, 120)
+
+[node name="Main" type="Node2D" unique_id=6663136]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=271557018]
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=374937454]
+position = Vector2(174, 129)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/CollisionShape2D" unique_id=1692065190]
+custom_minimum_size = Vector2(50, 50)
+offset_left = -26.0
+offset_top = -25.0
+offset_right = 24.0
+offset_bottom = 25.0
+color = Color(0.4627451, 1, 1, 1)
+
+[node name="Porta" type="Node2D" parent="." unique_id=1611983029]
+script = ExtResource("2_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Porta" unique_id=1045811555]
+custom_minimum_size = Vector2(60, 100)
+offset_left = 470.0
+offset_top = 63.0
+offset_right = 530.0
+offset_bottom = 163.0
+color = Color(0.53176403, 0.30622047, 0.014267688, 1)
+
+[node name="Area2D" type="Area2D" parent="Porta" unique_id=934792033]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Porta/Area2D" unique_id=42795973]
+position = Vector2(501, 115)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[connection signal="body_entered" from="Porta/Area2D" to="Porta" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Porta/Area2D" to="Porta" method="_on_area_2d_body_exited"]
